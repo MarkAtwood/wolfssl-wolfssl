@@ -6027,6 +6027,10 @@ static int verifyDetailCb(int ok, WOLFSSL_X509_STORE_CTX* ctx)
     return ok;
 }
 
+/* The date case is the only caller. A PQC-only build has no RSA or ECC
+ * certificate to expire, so this function stays out of that build. */
+#if !defined(WOLFSSL_APPLE_NATIVE_CERT_VALIDATION) && \
+    (!defined(NO_RSA) || defined(HAVE_ECC))
 static time_t verifyDetailAfterExpiry(time_t* t)
 {
     time_t now = (time_t)2145916800; /* 2038-01-01, after the test cert. */
@@ -6035,6 +6039,7 @@ static time_t verifyDetailAfterExpiry(time_t* t)
         *t = now;
     return now;
 }
+#endif
 #endif
 
 int test_wolfSSL_CertVerifyDetail(void)

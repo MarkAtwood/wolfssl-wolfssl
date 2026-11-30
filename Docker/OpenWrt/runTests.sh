@@ -22,6 +22,9 @@ runCMD "ldd /lib/libustream-ssl.so" 0
 # Temporary workaround: comment out missing kmods repo line for 21.02 specifically.
 # Remove after fixed upstream.
 runCMD "sed '\/src\/gz openwrt_kmods https:\/\/downloads.openwrt.org\/releases\/21.02-SNAPSHOT\/targets\/x86\/64\/kmods\/5.4.238-1-5a722da41bc36de95a7195be6fce1b45/s//#&/' -i /etc/opkg/distfeeds.conf" 0
+# downloads.openwrt.org returns 503 for the 21.02.7 indexes. The archive still
+# serves that release.
+runCMD "sed 's|https://downloads.openwrt.org/releases/21.02|https://archive.openwrt.org/releases/21.02|' -i /etc/opkg/distfeeds.conf" 0
 runCMD "opkg update" 0
 runCMD "uclient-fetch 'https://letsencrypt.org'" 0
 # Negative tests: each must fail TLS verification, so a non-zero exit is expected.
