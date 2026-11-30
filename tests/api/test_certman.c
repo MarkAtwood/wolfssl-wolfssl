@@ -6001,7 +6001,7 @@ int test_certman_decision_coverage(void)
 }
 
 #if !defined(NO_FILESYSTEM) && !defined(NO_CERTS) && \
-    !defined(NO_WOLFSSL_CM_VERIFY) && !defined(NO_ASN_TIME) && \
+    !defined(NO_WOLFSSL_CM_VERIFY) && \
     (!defined(NO_WOLFSSL_CLIENT) || !defined(WOLFSSL_NO_CLIENT_AUTH))
 /* Detail the verify callback reads for one certificate check. */
 static struct {
@@ -6028,8 +6028,11 @@ static int verifyDetailCb(int ok, WOLFSSL_X509_STORE_CTX* ctx)
 }
 
 /* The date case is the only caller. A PQC-only build has no RSA or ECC
- * certificate to expire, so this function stays out of that build. */
+ * certificate to expire, a build with no PEM cannot load the test CA, and a
+ * build with no ASN time has no date to fail, so this function stays out of
+ * those builds. Keep this condition identical to its caller's. */
 #if !defined(WOLFSSL_APPLE_NATIVE_CERT_VALIDATION) && \
+    defined(WOLFSSL_PEM_TO_DER) && !defined(NO_ASN_TIME) && \
     (!defined(NO_RSA) || defined(HAVE_ECC))
 static time_t verifyDetailAfterExpiry(time_t* t)
 {
@@ -6046,7 +6049,7 @@ int test_wolfSSL_CertVerifyDetail(void)
 {
     EXPECT_DECLS;
 #if !defined(NO_FILESYSTEM) && !defined(NO_CERTS) && \
-    !defined(NO_WOLFSSL_CM_VERIFY) && !defined(NO_ASN_TIME) && \
+    !defined(NO_WOLFSSL_CM_VERIFY) && \
     (!defined(NO_WOLFSSL_CLIENT) || !defined(WOLFSSL_NO_CLIENT_AUTH))
     WOLFSSL_CERT_MANAGER* cm = NULL;
 
@@ -6095,6 +6098,7 @@ int test_wolfSSL_CertVerifyDetail(void)
      * Apple native validation uses the system trust store, so this CA is
      * absent there. A build with no RSA uses the ECC certificate. */
 #if !defined(WOLFSSL_APPLE_NATIVE_CERT_VALIDATION) && \
+    defined(WOLFSSL_PEM_TO_DER) && !defined(NO_ASN_TIME) && \
     (!defined(NO_RSA) || defined(HAVE_ECC))
     if (cm != NULL) {
 #ifndef NO_RSA

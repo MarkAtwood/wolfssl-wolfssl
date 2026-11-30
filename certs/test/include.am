@@ -3,6 +3,12 @@
 #
 
 EXTRA_DIST += \
+         certs/test/cert-detail/ca-no-crlsign.der \
+         certs/test/cert-detail/crl-malformed.der \
+         certs/test/cert-detail/crl-signer-no-crlsign.der \
+         certs/test/cert-detail/serial-empty.der \
+         certs/test/cert-detail/sigalg-mismatch.der \
+         certs/test/cert-detail/subject-malformed.der \
          certs/test/cert-ext-dirsan.cfg \
          certs/test/cert-ext-dirsan.der \
          certs/test/cert-ext-dirsan.pem \
